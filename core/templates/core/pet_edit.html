@@ -1,0 +1,244 @@
+{% extends "core/base.html" %}
+
+{% block title %}Editar Mascota - Fido{% endblock %}
+{% block page_title %}Editar Mascota{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+   
+    <div class="mb-6">
+        <a href="{% url 'pets_list' %}" class="text-gray-500 hover:text-orange-500">
+            ← Volver a mascotas
+        </a>
+    </div>
+   
+    {% if messages %}
+        {% for message in messages %}
+        <div class="mb-4 p-4 rounded-lg {% if message.tags == 'success' %}bg-green-50 border border-green-200{% elif message.tags == 'error' %}bg-red-50 border border-red-200{% else %}bg-blue-50 border border-blue-200{% endif %}">
+            <p class="{% if message.tags == 'success' %}text-green-800{% elif message.tags == 'error' %}text-red-800{% else %}text-blue-800{% endif %}">{{ message }}</p>
+        </div>
+        {% endfor %}
+    {% endif %}
+  
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+       
+        <div class="bg-orange-50 px-8 py-6 border-b">
+            <h3 class="text-2xl font-bold text-gray-800">
+                Información de la Mascota
+            </h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="p-8 space-y-6">
+            {% csrf_token %}
+            
+            <div>
+                <label for="{{ form.name.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Nombre de la Mascota
+                    <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-paw text-gray-400"></i>
+                    </div>
+                    <input type="text" 
+                           name="{{ form.name.name }}" 
+                           id="{{ form.name.id_for_label }}"
+                           value="{{ form.name.value|default:'' }}"
+                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                           placeholder="Ej: Max"
+                           required>
+                </div>
+                {% if form.name.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.name.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+
+            <div>
+                <label for="{{ form.pet_type.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Tipo de Mascota
+                    <span class="text-red-500">*</span>
+                </label>
+                <select name="{{ form.pet_type.name }}" 
+                        id="{{ form.pet_type.id_for_label }}"
+                        class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                        required>
+                    <option value="">Selecciona un tipo</option>
+                    <option value="dog" {% if form.pet_type.value == 'dog' %}selected{% endif %}>Perro</option>
+                    <option value="cat" {% if form.pet_type.value == 'cat' %}selected{% endif %}>Gato</option>
+                    <option value="bird" {% if form.pet_type.value == 'bird' %}selected{% endif %}>Ave</option>
+                    <option value="rabbit" {% if form.pet_type.value == 'rabbit' %}selected{% endif %}>Conejo</option>
+                    <option value="hamster" {% if form.pet_type.value == 'hamster' %}selected{% endif %}>Hámster</option>
+                    <option value="turtle" {% if form.pet_type.value == 'turtle' %}selected{% endif %}>Tortuga</option>
+                    <option value="other" {% if form.pet_type.value == 'other' %}selected{% endif %}>Otro</option>
+                </select>
+                {% if form.pet_type.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.pet_type.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.breed.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Raza
+                </label>
+                <input type="text" 
+                       name="{{ form.breed.name }}" 
+                       id="{{ form.breed.id_for_label }}"
+                       value="{{ form.breed.value|default:'' }}"
+                       class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                       placeholder="Ej: Golden Retriever">
+                {% if form.breed.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.breed.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.chip_number.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Número de Chip
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-barcode text-gray-400"></i>
+                    </div>
+                    <input type="number" 
+                           name="{{ form.chip_number.name }}" 
+                           id="{{ form.chip_number.id_for_label }}"
+                           value="{{ form.chip_number.value|default:'' }}"
+                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                           placeholder="Ej: 123456789">
+                </div>
+                {% if form.chip_number.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.chip_number.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.color.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Color
+                </label>
+                <input type="text" 
+                       name="{{ form.color.name }}" 
+                       id="{{ form.color.id_for_label }}"
+                       value="{{ form.color.value|default:'' }}"
+                       class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                       placeholder="Ej: Marrón, Blanco">
+                {% if form.color.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.color.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.weight.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Peso
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-weight text-gray-400"></i>
+                    </div>
+                    <input type="text" 
+                           name="{{ form.weight.name }}" 
+                           id="{{ form.weight.id_for_label }}"
+                           value="{{ form.weight.value|default:'' }}"
+                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                           placeholder="Ej: 15 kg">
+                </div>
+                {% if form.weight.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.weight.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.birth_date.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Fecha de Nacimiento
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-calendar text-gray-400"></i>
+                    </div>
+                    <input type="date" 
+                           name="{{ form.birth_date.name }}" 
+                           id="{{ form.birth_date.id_for_label }}"
+                           value="{{ form.birth_date.value|default:'' }}"
+                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                </div>
+                {% if form.birth_date.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.birth_date.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.image.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Imagen de la Mascota
+                </label>
+                {% if pet.image %}
+                <div class="mb-3">
+                    <p class="text-sm text-gray-600 mb-2">Imagen actual:</p>
+                    <img src="{{ pet.image.url }}" alt="{{ pet.name }}" class="w-32 h-32 object-cover rounded-lg border border-gray-300">
+                </div>
+                {% endif %}
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-image text-gray-400"></i>
+                    </div>
+                    <input type="file" 
+                           name="{{ form.image.name }}" 
+                           id="{{ form.image.id_for_label }}"
+                           accept="image/*"
+                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
+                </div>
+                {% if form.image.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.image.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+
+            <div>
+                <label for="{{ form.owner.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Dueño
+                    <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-user text-gray-400"></i>
+                    </div>
+                    <select name="{{ form.owner.name }}" 
+                            id="{{ form.owner.id_for_label }}"
+                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
+                            required>
+                        <option value="">Selecciona un dueño</option>
+                        {% for owner in form.owner.field.queryset %}
+                        <option value="{{ owner.id }}" {% if form.owner.value == owner.id %}selected{% endif %}>{{ owner.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% if form.owner.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ form.owner.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+          
+            {% if form.non_field_errors %}
+                <div class="p-4 rounded-lg bg-red-50 border border-red-200">
+                    {% for error in form.non_field_errors %}
+                        <p class="text-red-800">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+          
+            <div class="flex items-center justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'pets_list' %}" 
+                   class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 font-semibold hover:bg-gray-50">
+                    Cancelar
+                </a>
+                <button type="submit" 
+                        class="bg-orange-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-600 flex items-center space-x-2">
+                    <i class="fas fa-check"></i>
+                    <span>Actualizar Mascota</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
