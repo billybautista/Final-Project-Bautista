@@ -1,3 +1,5 @@
+<img width="1504" height="827" alt="Captura de pantalla 2025-11-06 a la(s) 10 07 10 p  m" src="https://github.com/user-attachments/assets/5e4355df-7b4a-42ac-99eb-ca670a532b3f" />
+<img width="1504" height="827" alt="Captura de pantalla 2025-11-06 a la(s) 10 07 35 p  m" src="https://github.com/user-attachments/assets/859f807b-789b-4f65-9d14-3e3fd109bdf0" />
 # 🐾 Fido - Sistema de Gestión Veterinaria
 
 Proyecto final del curso de **Python y Django**  
