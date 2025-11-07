@@ -1,0 +1,66 @@
+{% extends "core/base.html" %}
+
+{% block title %}Bandeja de Entrada - Fido{% endblock %}
+{% block page_title %}Mensajes{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h3 class="text-2xl font-bold text-gray-800">
+                <i class="fas fa-inbox mr-2"></i>Bandeja de Entrada
+                {% if unread_count > 0 %}
+                    <span class="ml-2 bg-orange-500 text-white text-sm px-3 py-1 rounded-full">{{ unread_count }} nuevo{{ unread_count|pluralize }}</span>
+                {% endif %}
+            </h3>
+        </div>
+        <div class="flex space-x-4">
+            <a href="{% url 'sent_messages' %}" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition-all">
+                <i class="fas fa-paper-plane mr-2"></i>Enviados
+            </a>
+            <a href="{% url 'message_create' %}" class="bg-orange-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-600 transition-all">
+                <i class="fas fa-plus mr-2"></i>Nuevo Mensaje
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        {% if messages %}
+            <div class="divide-y divide-gray-200">
+                {% for message in messages %}
+                    <a href="{% url 'message_detail' message.pk %}" class="block hover:bg-gray-50 transition-all">
+                        <div class="p-6 {% if not message.is_read %}bg-orange-50{% endif %}">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-3 mb-2">
+                                        <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center">
+                                            <i class="fas fa-user text-orange-500"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800">{{ message.sender.username }}</p>
+                                            <p class="text-sm text-gray-500">{{ message.created_at|date:"d/m/Y H:i" }}</p>
+                                        </div>
+                                        {% if not message.is_read %}
+                                            <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full">Nuevo</span>
+                                        {% endif %}
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">{{ message.subject }}</h4>
+                                    <p class="text-gray-600 line-clamp-2">{{ message.body|truncatewords:15 }}</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400 ml-4"></i>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="p-12 text-center text-gray-500">
+                <i class="fas fa-inbox text-6xl mb-4 text-gray-300"></i>
+                <p class="text-xl font-semibold mb-2">No hay mensajes</p>
+                <p>Aún no has recibido ningún mensaje.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
