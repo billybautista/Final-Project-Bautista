@@ -1,0 +1,87 @@
+{% extends "core/base.html" %}
+
+{% block title %}Mi Perfil - Fido{% endblock %}
+{% block page_title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="bg-orange-50 px-8 py-6 border-b flex justify-between items-center">
+            <h3 class="text-2xl font-bold text-gray-800">
+                <i class="fas fa-user mr-2"></i>Información del Perfil
+            </h3>
+            <a href="{% url 'profile_edit' %}" class="bg-orange-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-orange-600 transition-all">
+                <i class="fas fa-edit mr-2"></i>Editar Perfil
+            </a>
+        </div>
+
+        <div class="p-8">
+            <div class="flex items-start space-x-8">
+                <div class="flex-shrink-0">
+                    {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="w-32 h-32 rounded-full object-cover border-4 border-orange-200">
+                    {% else %}
+                        <div class="w-32 h-32 rounded-full bg-orange-200 flex items-center justify-center border-4 border-orange-300">
+                            <i class="fas fa-user text-5xl text-orange-500"></i>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="flex-1 space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-500 mb-1">Usuario</label>
+                            <p class="text-lg text-gray-800">{{ user.username }}</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-500 mb-1">Email</label>
+                            <p class="text-lg text-gray-800">{{ user.email }}</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-500 mb-1">Nombre</label>
+                            <p class="text-lg text-gray-800">{{ user.first_name|default:"No especificado" }}</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-500 mb-1">Apellido</label>
+                            <p class="text-lg text-gray-800">{{ user.last_name|default:"No especificado" }}</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-500 mb-1">Fecha de Nacimiento</label>
+                            <p class="text-lg text-gray-800">{{ user.birth_date|default:"No especificado" }}</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-500 mb-1">Sitio Web</label>
+                            <p class="text-lg text-gray-800">
+                                {% if user.website %}
+                                    <a href="{{ user.website }}" target="_blank" class="text-orange-500 hover:text-orange-600">
+                                        {{ user.website|truncatechars:30 }}
+                                    </a>
+                                {% else %}
+                                    No especificado
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-500 mb-1">Biografía</label>
+                        <p class="text-lg text-gray-800">{{ user.biography|default:"No hay biografía disponible"|linebreaks }}</p>
+                    </div>
+
+                    <div class="pt-4 border-t">
+                        <a href="{% url 'password_change' %}" class="text-orange-500 hover:text-orange-600 font-semibold">
+                            <i class="fas fa-key mr-2"></i>Cambiar Contraseña
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
