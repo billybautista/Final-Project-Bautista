@@ -54,3 +54,5 @@ También incluye autenticación de usuarios, perfiles con avatar y un sistema de
 - **Manejo de imágenes:** Pillow
 
 ---
+
+## VIDEO EXPLICATIVO: https://www.loom.com/share/9fc7f5c2fbef43aca3afecbf029511b5
